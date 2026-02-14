@@ -9,6 +9,7 @@ app.use(cors()); // Permite conexiones externas (Celular)
 app.use(express.json());
 
 // --- CONFIGURACIÓN DRIVE ---
+const PORT = process.env.PORT || 8000;
 const KEY_FILE_PATH = path.join(__dirname, 'credentials.json');
 const ROOT_FOLDER_ID = process.env.ROOT_FOLDER_ID;
 
@@ -54,8 +55,20 @@ app.get('/api/files', async (req, res) => {
   }
 });
 
+// --- ENDPOINT DE LOGIN ---
+app.post('/api/login', (req, res) => {
+  const { password } = req.body;
+  const CORRECT_PASSWORD = process.env.TEACHER_PASSWORD;
+
+  // Comparamos lo que envió la app contra lo que hay en el servidor
+  if (password === CORRECT_PASSWORD) {
+    res.json({ success: true, message: "Bienvenido Profesor" });
+  } else {
+    res.status(401).json({ success: false, message: "Contraseña incorrecta" });
+  }
+});
+
 // --- INICIAR SERVIDOR ---
-const PORT = process.env.PORT || 8000; // Usa el puerto de Render O el 8000
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en el puerto ${PORT}`);
 });
