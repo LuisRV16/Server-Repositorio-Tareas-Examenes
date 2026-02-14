@@ -56,4 +56,6 @@ app.get('/api/files', async (req, res) => {
 
 // --- INICIAR SERVIDOR ---
 const PORT = process.env.PORT || 8000; // Usa el puerto de Render O el 8000
-app.listen(PORT, () => { ... });
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en el puerto ${PORT}`);
+});
